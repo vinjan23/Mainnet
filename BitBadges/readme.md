@@ -29,32 +29,18 @@ sudo ln -s $HOME/.bitbadgeschain/cosmovisor/current/bin/bitbadgeschaind /usr/loc
 ```
 ### Upgrade
 ```
-wget https://github.com/BitBadges/bitbadgeschain/releases/download/v35/bitbadgeschain-linux-amd64
+wget https://github.com/BitBadges/bitbadgeschain/releases/download/v36/bitbadgeschain-linux-amd64
  mv bitbadgeschain-linux-amd64 $HOME/go/bin/bitbadgeschaind
 chmod +x $HOME/go/bin/bitbadgeschaind
 ```
 ```
-mkdir -p $HOME/.bitbadgeschain/cosmovisor/upgrades/v35/bin
-wget https://github.com/BitBadges/bitbadgeschain/releases/download/v35/bitbadgeschain-linux-amd64 -O $HOME/.bitbadgeschain/cosmovisor/upgrades/v35/bin/bitbadgeschaind
-chmod +x $HOME/.bitbadgeschain/cosmovisor/upgrades/v35/bin/bitbadgeschaind
-```
-```
-cd $HOME
-rm -rf bitbadgeschain
-git clone https://github.com/BitBadges/bitbadgeschain.git
-cd bitbadgeschain
-git checkout v35
-make build-linux/amd64 VERSION=v35
-cp build/bitbadgeschain-linux-amd64 /usr/local/bin/bitbadgeschaind
-```
-```
-mkdir -p $HOME/.bitbadgeschain/cosmovisor/upgrades/v33/bin
-cp /usr/local/bin/bitbadgeschaind $HOME/.bitbadgeschain/cosmovisor/upgrades/v33/bin/
-chmod +x $HOME/.bitbadgeschain/cosmovisor/upgrades/v33/bin/bitbadgeschaind
+mkdir -p $HOME/.bitbadgeschain/cosmovisor/upgrades/v36/bin
+wget https://github.com/BitBadges/bitbadgeschain/releases/download/v36/bitbadgeschain-linux-amd64 -O $HOME/.bitbadgeschain/cosmovisor/upgrades/v36/bin/bitbadgeschaind
+chmod +x $HOME/.bitbadgeschain/cosmovisor/upgrades/v36/bin/bitbadgeschaind
 ```
 
 ```
-$HOME/.bitbadgeschain/cosmovisor/upgrades/v34/bin/bitbadgeschaind version
+$HOME/.bitbadgeschain/cosmovisor/upgrades/v36/bin/bitbadgeschaind version
 ```
 ```
 bitbadgeschaind version --long | grep -e commit -e version
