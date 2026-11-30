@@ -30,6 +30,7 @@ docker exec -it xchain node wallet.mjs unstake wallet 1000
 ```
 ```
 docker exec xchain node cli.mjs profile Vinjan.Inc --commission 10
+docker exec xchain node cli.mjs profile node1 --name "Vinjan.Inc" --commission 10
 ```
  
 ### Wallet
