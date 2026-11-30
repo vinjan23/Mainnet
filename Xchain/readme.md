@@ -21,12 +21,12 @@ docker exec xchain node -e "fetch('http://127.0.0.1:9101/chain').then(r => r.tex
 ```
 ```
 docker exec -it xchain node wallet.mjs new wallet
-docker exec -it node wallet.mjs restore wallet
+docker exec -it xchain node wallet.mjs restore wallet
 docker exec -it xchain node wallet.mjs balance wallet
 ```
 ```
-docker exec -it node wallet.mjs stake wallet node5 100 
-docker exec -it node wallet.mjs unstake wallet 100
+docker exec -it xchain node wallet.mjs stake wallet node1 1000
+docker exec -it xchain node wallet.mjs unstake wallet 1000
 ```
 ```
 docker exec xchain node cli.mjs profile Vinjan.Inc --commission 10
