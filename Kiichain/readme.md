@@ -20,13 +20,12 @@ cd $HOME
 rm -rf kiichain
 git clone https://github.com/KiiChain/kiichain.git
 cd kiichain
-git checkout v7.3.0
-make build
+git checkout v8.0.5
+make install
 ```
 ```
-mkdir -p $HOME/vinjan/.kiichain/cosmovisor/upgrades/v7.3.0/bin
-mv build/kiichaind $HOME/.kiichain/cosmovisor/upgrades/v7.3.0/bin/
-rm -rf build
+mkdir -p $HOME/vinjan/.kiichain/cosmovisor/upgrades/v8.0.5/bin
+cp $HOME/go/bin/kiichaind $HOME/.kiichain/cosmovisor/upgrades/v8.0.5/bin/
 ```
 ```
 wget https://kiichain-snapshots-public.s3.us-east-2.amazonaws.com/releases/v8.0.4/kiichaind-v8.0.4-linux-amd64
@@ -40,7 +39,7 @@ wget https://github.com/KiiChain/kiichain/releases/download/v8.0.3/kiichaind-v8.
 chmod +x $HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin/kiichaind
 ```
 ```
-$HOME/.kiichain/cosmovisor/upgrades/v8.0.3/bin/kiichaind version --long | grep -e commit -e version
+$HOME/.kiichain/cosmovisor/upgrades/v8.0.5/bin/kiichaind version --long | grep -e commit -e version
 ```
 
 
