@@ -31,14 +31,20 @@ make install
 mv dungeond ~/.dungeonchain/cosmovisor/current/bin/
 ```
 ```
-mkdir -p $HOME/.dungeonchain/cosmovisor/upgrades/v14-dependencies/bin
-wget https://github.com/Crypto-Dungeon/dungeonchain/releases/download/v14.0.0-rc.2/dungeonchain-14.0.0-rc.2-linux-amd64.tar.gz
-tar xzvf dungeonchain-14.0.0-rc.2-linux-amd64.tar.gz
-mv dungeond $HOME/.dungeonchain/cosmovisor/upgrades/v14-dependencies/bin/
-chmod +x $HOME/.dungeonchain/cosmovisor/upgrades/v14-dependencies/bin/dungeond
+mkdir -p $HOME/.dungeonchain/cosmovisor/upgrades/v14.1/bin
+wget https://github.com/Crypto-Dungeon/dungeonchain/releases/download/v14.1.1/dungeonchain-14.1.1-linux-amd64.tar.gz
+tar xzvf dungeonchain-14.1.1-linux-amd64.tar.gz
+mv dungeond $HOME/.dungeonchain/cosmovisor/upgrades/v14.1/bin/
+chmod +x $HOME/.dungeonchain/cosmovisor/upgrades/v14.1/bin/dungeond
 ```
 ```
-$HOME/.dungeonchain/cosmovisor/upgrades/v14-dependencies/bin/dungeond version --long | grep -e commit -e version
+rm dungeonchain-14.1.1-linux-amd64.tar.gz
+rm  provenance.txt
+rm SHA256SUMS
+rm version.txt
+```
+```
+$HOME/.dungeonchain/cosmovisor/upgrades/v14.1/bin/dungeond version --long | grep -e commit -e version
 ```
 
 ### Init
