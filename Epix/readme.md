@@ -28,24 +28,18 @@ cd $HOME
 rm -rf EpixChain
 git clone https://github.com/EpixZone/EpixChain.git
 cd EpixChain
-git checkout v0.7.3
+git checkout v0.7.6
 make install
 ```
 ```
-mkdir -p $HOME/.epixd/cosmovisor/upgrades/v0.7.5/bin
+mkdir -p $HOME/.epixd/cosmovisor/upgrades/v0.7.6/bin
+cp $HOME/go/bin/epixd $HOME/.epixd/cosmovisor/upgrades/v0.7.6/bin/
+```
+```
 tar -xzf epixd-v0.7.5.tar.gz
 chmod +x epixd-v0.7.5
 mv epixd-v0.7.5 $HOME/.epixd/cosmovisor/upgrades/v0.7.5/bin/epixd
 rm -rf epixd-v0.7.5.tar.gz
-```
-```
-tar -xzf epixd-v0.7.4.tar.gz
-chmod +x epixd-v0.7.4
-sha256sum epixd-v0.7.4
-sudo systemctl stop epixd
-mv epixd-v0.7.4 ~/.epixd/cosmovisor/current/bin/epixd
-sudo systemctl restart epixd
-sudo journalctl -u epixd -f -o cat
 ```
 
 
