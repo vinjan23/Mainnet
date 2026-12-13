@@ -24,7 +24,7 @@ git checkout v8.0.5
 make install
 ```
 ```
-mkdir -p $HOME/vinjan/.kiichain/cosmovisor/upgrades/v8.0.5/bin
+mkdir -p $HOME/.kiichain/cosmovisor/upgrades/v8.0.5/bin
 cp $HOME/go/bin/kiichaind $HOME/.kiichain/cosmovisor/upgrades/v8.0.5/bin/
 ```
 ```
