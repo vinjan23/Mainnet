@@ -182,7 +182,10 @@ kiichaind tx staking edit-validator \
 --gas=auto
 ```
 ```
-kiichaind tx gov vote 10 yes --from wallet --chain-id kiichain_1783-1 --gas-adjustment 1.3 --gas-prices 333333333akii --gas-adjustment=1.5 --gas auto --keyring-backend file
+kiichaind  tx distribution withdraw-rewards  $(kiichaind keys show wallet --bech val -a --keyring-backend file)  --commission --from wallet --chain-id kiichain_1783-1 --gas-adjustment 1.5 --gas-prices 333333333akii --gas auto --keyring-backend file
+```
+```
+kiichaind tx gov vote 10 yes --from wallet --chain-id kiichain_1783-1 --gas-adjustment 1.5 --gas-prices 333333333akii --gas auto --keyring-backend file
 ```
 ```
 echo $(kiichaind comet show-node-id)'@'$(curl -s ifconfig.me)':'$(cat $HOME/.kiichain/config/config.toml | sed -n '/Address to listen for incoming connection/{n;p;}' | sed 's/.*://; s/".*//')
