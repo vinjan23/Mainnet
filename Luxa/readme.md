@@ -134,6 +134,9 @@ luxad tx staking edit-validator \
 luxad tx distribution withdraw-rewards $(luxad keys show wallet --bech val -a --keyring-backend file) --commission --from wallet --chain-id luxa-1 --gas-adjustment=1.5 --gas=auto --gas-prices=0.0025uluxa --keyring-backend file
 ```
 ```
+luxad tx gov vote 3 yes --from wallet --chain-id luxa-1 --gas-adjustment=1.5 --gas=auto --gas-prices=0.0025uluxa --keyring-backend file
+```
+```
 sudo systemctl stop luxad
 sudo systemctl disable luxad
 sudo rm /etc/systemd/system/luxad.service
