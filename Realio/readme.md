@@ -59,14 +59,14 @@ $HOME/.realio-network/cosmovisor/upgrades/v1.9.1/bin/realio-networkd version --l
 ```
 ### New Update
 ```
-wget https://github.com/realiotech/realio-network/releases/download/v1.7.1/realio-network_Linux_x86_64.tar.gz
+mkdir -p /home/vinjan/.realio-network/cosmovisor/upgrades/v1.9.1/bin
+wget https://github.com/realiotech/realio-network/releases/download/v1.9.1/realio-network_Linux_x86_64.tar.gz
 tar xzvf realio-network_Linux_x86_64.tar.gz
-chmod +x /home/vinjan/bin/realio-networkd
-cp /home/vinjan/bin/realio-networkd /home/vinjan/.realio-network/cosmovisor/current/bin/
+chmod +x $HOME/bin/realio-networkd
+mv $HOME/bin/realio-networkd $HOME/.realio-network/cosmovisor/upgrades/v1.9.1/bin/
 ```
 ```
-mkdir -p /home/vinjan/.realio-network/cosmovisor/upgrades/v1.7.1/bin
-cp /home/vinjan/bin/realio-networkd /home/vinjan/.realio-network/cosmovisor/upgrades/v1.7.1/bin/
+cp $HOME/bin/realio-networkd $HOME/.realio-network/cosmovisor/current/bin/
 ```
 ```
 sudo systemctl stop realio-networkd
