@@ -12,7 +12,15 @@ cp $HOME/go/bin/luxad $HOME/.luxa/cosmovisor/genesis/bin
 ln -s $HOME/.luxa/cosmovisor/genesis $HOME/.luxa/cosmovisor/current -f
 sudo ln -s $HOME/.luxa/cosmovisor/current/bin/luxad /usr/local/bin/luxad -f
 ```
-
+```
+mkdir -p $HOME/.luxa/cosmovisor/upgrades/v2.0.0/bin
+wget https://github.com/luxaecosystem/luxa-chain/releases/download/v2.0.0/luxad
+chmod +x luxad
+mv luxad $HOME/.luxa/cosmovisor/upgrades/v2.0.0/bin/
+```
+```
+$HOME/.luxa/cosmovisor/upgrades/v2.0.0/bin/luxad version --long | grep -e commit -e version
+```
 ```
 luxad version --long | grep -e commit -e version
 ```
