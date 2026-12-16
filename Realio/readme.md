@@ -59,11 +59,12 @@ $HOME/.realio-network/cosmovisor/upgrades/v1.9.1/bin/realio-networkd version --l
 ```
 ### New Update
 ```
-mkdir -p /home/vinjan/.realio-network/cosmovisor/upgrades/v1.9.1/bin
+mkdir -p $HOME/.realio-network/cosmovisor/upgrades/v1.9.1/bin
 wget https://github.com/realiotech/realio-network/releases/download/v1.9.1/realio-network_Linux_x86_64.tar.gz
 tar xzvf realio-network_Linux_x86_64.tar.gz
 chmod +x $HOME/bin/realio-networkd
 mv $HOME/bin/realio-networkd $HOME/.realio-network/cosmovisor/upgrades/v1.9.1/bin/
+rm realio-network_Linux_x86_64.tar.gz
 ```
 ```
 cp $HOME/bin/realio-networkd $HOME/.realio-network/cosmovisor/current/bin/
