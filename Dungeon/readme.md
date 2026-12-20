@@ -28,6 +28,12 @@ git checkout v12.0.0
 make install
 ```
 ```
+curl -LO https://github.com/Crypto-Dungeon/dungeonchain-releases/releases/download/v14.2.2/dungeonchain-14.2.2-linux-amd64.tar.gz
+tar xzf dungeonchain-14.2.2-linux-amd64.tar.gz
+chmod +x dungeond
+```
+
+```
 mv dungeond ~/.dungeonchain/cosmovisor/current/bin/
 ```
 ```
