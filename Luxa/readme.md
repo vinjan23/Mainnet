@@ -19,7 +19,9 @@ chmod +x luxad
 mv luxad $HOME/.luxa/cosmovisor/upgrades/v2.0.0/bin/
 ```
 ```
-sudo wget -O /usr/lib/libwasmvm.x86_64.so https://github.com/luxaecosystem/luxa-chain/releases/download/v2.0.0/libwasmvm.x86_64.so
+wget https://github.com/luxaecosystem/luxa-chain/releases/download/v2.0.0/libwasmvm.x86_64.so
+sudo mv libwasmvm.x86_64.so /usr/lib/libwasmvm.x86_64.so
+sudo ldconfig
 ```
 ```
 $HOME/.luxa/cosmovisor/upgrades/v2.0.0/bin/luxad version --long | grep -e commit -e version
