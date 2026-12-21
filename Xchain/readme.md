@@ -33,32 +33,6 @@ docker exec xchain node cli.mjs profile Vinjan.Inc --commission 10
 docker exec xchain node cli.mjs profile node1 --name "Vinjan.Inc" --commission 10
 ```
  
-### Wallet
 ```
-xpexd keys add wallet
-```
-```
-xpexd q bank balances $(xpexd keys show wallet -a)
-```
-
-
-### WD
-```
-xpexd tx distribution withdraw-rewards $(xpexd keys show wallet --bech val -a) --commission --from wallet --chain-id xpex-2 --gas-prices=0uxpx --gas=auto
-```
-### Delegate
-```
-xpexd tx staking delegate $(xpexd keys show wallet --bech val -a) 1000000000uxpx --from wallet --chain-id xpex-2 --gas-prices=0uxpx --gas=auto
-```
-
-
-### Delete
-```
-sudo systemctl stop xpexd
-sudo systemctl disable xpexd
-sudo rm /etc/systemd/system/xpexd.service
-sudo systemctl daemon-reload
-rm -rf $(which xpexd)
-rm -rf .exampleapp
-rm -rf xpex-chain
+docker exec -it xchain node wallet.mjs gov vote wallet 6e75d9912bb1 yes
 ```
