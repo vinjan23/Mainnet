@@ -18,15 +18,15 @@ sudo ln -s /home/vinjan/.lumera/cosmovisor/current/bin/lumerad /usr/local/bin/lu
 ```
 ### Update
 ```
-mkdir -p $HOME/.lumera/cosmovisor/upgrades/v1.23.0/bin
-wget https://github.com/LumeraProtocol/lumera/releases/download/v1.23.0/lumera_v1.23.0_linux_amd64.tar.gz
-tar xzvf lumera_v1.23.0_linux_amd64.tar.gz
+mkdir -p $HOME/.lumera/cosmovisor/upgrades/v1.23.0-hotfix.1/bin
+wget https://github.com/LumeraProtocol/lumera/releases/download/v1.23.0-hotfix.1/lumera_v1.23.0-hotfix.1_linux_amd64.tar.gz
+tar xzvf lumera_v1.23.0-hotfix.1_linux_amd64.tar.gz
 chmod +x lumerad
 ```
 ```
-mv lumerad $HOME/.lumera/cosmovisor/upgrades/v1.23.0/bin/
-mv libwasmvm.x86_64.so $HOME/.lumera/cosmovisor/upgrades/v1.23.0/bin/
-rm lumera_v1.23.0_linux_amd64.tar.gz
+mv lumerad $HOME/.lumera/cosmovisor/upgrades/v1.23.0-hotfix.1/bin/
+mv libwasmvm.x86_64.so $HOME/.lumera/cosmovisor/upgrades/v1.23.0-hotfix.1/bin/
+rm lumera_v1.23.0-hotfix.1_linux_amd64.tar.gz
 rm install.sh
 ```
 ```
@@ -35,7 +35,7 @@ sudo ldconfig
 ```
 
 ```
-$HOME/.lumera/cosmovisor/upgrades/v1.20.2/bin/lumerad version --long | grep -e commit -e version
+$HOME/.lumera/cosmovisor/upgrades/v1.23.0-hotfix.1/bin/lumerad version --long | grep -e commit -e version
 ```
 ```
 lumerad version  --long | grep -e version -e commit
