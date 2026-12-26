@@ -7,12 +7,12 @@ git clone https://github.com/gnolang/gno.git
 ```
 ```
 cd gno && git fetch --all --tags
-git checkout v1.9.0
+git checkout v1.10.0
 make -C gno.land install.gnoland install.gnokey
 ```
 ```
 cd gno
-git checkout f01063d9bf6cd4614e635ec933d88357793a048f
+git checkout 5d82bb18df557c4b8fd7f99a603ad4d2ad5b35e7
 make -C gno.land install.gnoland install.gnokey
 ```
 ### Init
