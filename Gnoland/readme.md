@@ -11,8 +11,8 @@ git checkout v1.10.0
 make -C gno.land install.gnoland install.gnokey
 ```
 ```
-cd gno
-git checkout 5d82bb18df557c4b8fd7f99a603ad4d2ad5b35e7
+cd gno && \
+git checkout 5d82bb18df557c4b8fd7f99a603ad4d2ad5b35e7 && \
 make -C gno.land install.gnoland install.gnokey
 ```
 ### Init
