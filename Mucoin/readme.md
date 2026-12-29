@@ -1,6 +1,19 @@
 ```
-wget https://github.com/dasgrid/mucoin/releases/download/v0.10.0/mucoind-linux-amd64 -O $HOME/go/bin/mucoind
-chmod +x $HOME/go/bin/mucoind
+mkdir -p $HOME/.mucoin/cosmovisor/genesis/bin
+cp $HOME/go/bin/mucoind $HOME/.mucoin/cosmovisor/genesis/bin/
+```
+```
+sudo ln -s $HOME/.mucoin/cosmovisor/genesis $HOME/.mucoin/cosmovisor/current -f
+sudo ln -s $HOME/.mucoin/cosmovisor/current/bin/mucoind /usr/local/bin/mucoind -f
+```
+```
+mkdir -p $HOME/.mucoin/cosmovisor/upgrades/v0.11.0/bin 
+wget https://github.com/dasgrid/mucoin/releases/download/v0.11.0/mucoind-linux-amd64
+mv mucoind-linux-amd64 $HOME/.mucoin/cosmovisor/upgrades/v0.11.0/bin/mucoind
+chmod +x $HOME/.mucoin/cosmovisor/upgrades/v0.11.0/bin/mucoind
+```
+```
+$HOME/.mucoin/cosmovisor/upgrades/v0.11.0/bin/mucoind version --long | grep -e commit -e version
 ```
 ```
 cat <<EOF >> /home/vinjan/.mucoin/config/config.toml
@@ -46,14 +59,18 @@ Description=Mucoin
 After=network-online.target
 [Service]
 User=$USER
-ExecStart=$(which mucoind) start
+ExecStart=$(which cosmovisor) run start 
 Restart=on-failure
 RestartSec=3
 LimitNOFILE=65535
+Environment="DAEMON_NAME=mucoind"
+Environment="DAEMON_HOME=$HOME/.mucoin"
+Environment="DAEMON_RESTART_AFTER_UPGRADE=true"
 [Install]
 WantedBy=multi-user.target
 EOF
 ```
+
 ```
 sudo systemctl daemon-reload
 sudo systemctl enable mucoind
@@ -108,7 +125,7 @@ mucoind tx staking edit-validator \
 --gas=auto
 ```
 ```
-mucoind tx gov vote 5 yes --from wallet --chain-id mucoin-1 --gas-adjustment=1.5 --gas-prices=0.01umuc --gas=auto
+mucoind tx gov vote 9 yes --from wallet --chain-id mucoin-1 --gas-adjustment=1.5 --gas-prices=0.01umuc --gas=auto
 ```
 ```
 mucoind tx distribution withdraw-rewards $(mucoind keys show wallet --bech val -a) --commission --from wallet --chain-id mucoin-1 --gas-adjustment=1.5 --gas-prices=0.01umuc --gas=auto
