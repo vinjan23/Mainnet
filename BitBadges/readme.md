@@ -176,6 +176,9 @@ bitbadgeschaind tx distribution withdraw-rewards $(bitbadgeschaind keys show wal
 ```
 bitbadgeschaind tx staking delegate $(bitbadgeschaind keys show wallet --bech val -a) 1000000000ubadge --from wallet --chain-id bitbadges-1 --gas-adjustment=1.5 --gas=auto --gas-prices="10ubadge" --keyring-backend file
 ```
+```
+bitbadgeschaind tx bank send wallet bb16c26mgp6k7r5l4h8p9n9mnx486rwxftj7945z7 6000000000000ubadge --from wallet --chain-id bitbadges-1 --gas-adjustment=1.5 --gas=auto --gas-prices="10ubadge" --keyring-backend file
+```
 ### Vote
 ```
 bitbadgeschaind tx gov vote 22 yes --from wallet --chain-id bitbadges-1 --fees 5000ubadge --keyring-backend file
