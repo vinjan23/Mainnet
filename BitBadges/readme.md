@@ -179,6 +179,9 @@ bitbadgeschaind tx staking delegate $(bitbadgeschaind keys show wallet --bech va
 ```
 bitbadgeschaind tx bank send wallet bb16c26mgp6k7r5l4h8p9n9mnx486rwxftj7945z7 6000000000000ubadge --from wallet --chain-id bitbadges-1 --gas-adjustment=1.5 --gas=auto --gas-prices="10ubadge" --keyring-backend file
 ```
+```
+bitbadgeschaind tx ibc-transfer transfer transfer channel-0 osmo16c26mgp6k7r5l4h8p9n9mnx486rwxftj4rwhga 35000000000000ubadge --from wallet --chain-id bitbadges-1 --gas-adjustment=1.5 --gas=auto --gas-prices="10ubadge" --keyring-backend file --node https://rpc-bitbadges.vinjan-inc.com
+```
 ### Vote
 ```
 bitbadgeschaind tx gov vote 22 yes --from wallet --chain-id bitbadges-1 --fees 5000ubadge --keyring-backend file
